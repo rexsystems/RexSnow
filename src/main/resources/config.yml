@@ -1,0 +1,157 @@
+config-version: 1
+
+# Falling snow that each player sees around themselves.
+# The particles are sent only to that player, so other players and the server do no extra work.
+snowfall:
+  enabled: true
+  # Whether snowfall is on for a player who never used /snow toggle.
+  default-enabled: true
+  # Particles per cycle for each level. Players pick one with /snow density <level>.
+  default-density: normal
+  densities:
+    light: 6
+    normal: 14
+    heavy: 28
+  # Any particle that needs no extra data, for example SNOWFLAKE or WHITE_ASH.
+  particle: SNOWFLAKE
+  # How often new flakes spawn, in ticks. 20 ticks is one second.
+  period-ticks: 4
+  # Flakes spawn in a circle of this many blocks around the player...
+  radius: 12.0
+  # ...between these heights above the player's feet.
+  min-height: 2.0
+  max-height: 10.0
+  # Blocks per tick that a flake falls, and the wind that pushes it sideways.
+  fall-speed: 0.12
+  wind-x: 0.02
+  wind-z: 0.0
+  wind-jitter: 0.03
+  # Stop the snow when the player has a roof above them.
+  only-outdoors: true
+  # Only snow while the world has rain or snow weather.
+  require-storm: false
+  # "*" means every world. A name with "!" in front turns that world off.
+  worlds: ["*", "!world_nether", "!world_the_end"]
+  # Only snow inside regions whose snowfall flag is true. See /snow region.
+  regions-only: false
+  biomes:
+    # any: every biome. cold: biomes at or below cold-threshold. list: only the biomes below.
+    mode: any
+    cold-threshold: 0.15
+    list:
+      - snowy_plains
+      - snowy_taiga
+      - snowy_slopes
+      - snowy_beach
+      - ice_spikes
+      - frozen_peaks
+      - jagged_peaks
+      - grove
+      - frozen_river
+      - frozen_ocean
+      - deep_frozen_ocean
+
+# Snow layers that build up on the ground inside regions whose accumulate flag is true.
+# RexSnow keeps a list of every layer it placed, and it only ever grows or removes those.
+accumulation:
+  enabled: true
+  # always: snow builds up all the time. storm: only while it storms, and melts when the storm ends.
+  mode: always
+  # How often a cycle runs, in ticks.
+  interval-ticks: 20
+  # Columns each region tries per cycle. Higher means faster snow and more work.
+  columns-per-cycle: 6
+  # Highest layer count, from 1 to 8.
+  max-layers: 3
+  # RexSnow stops placing snow once it tracks this many blocks.
+  max-snow-blocks: 5000
+  melt:
+    # Melt layers in regions where snow is not building up, one layer at a time.
+    enabled: true
+    blocks-per-cycle: 10
+  # Remove placed snow when the server stops. Works on Paper and Purpur. On Folia the snow is
+  # saved instead and melts or stays as configured after the restart.
+  clear-on-disable: false
+
+# Snowball fights in the listed worlds. Damage uses the normal damage event, so areas where
+# a protection plugin blocks PvP also block snowball damage.
+snowballs:
+  enabled: true
+  worlds: ["*"]
+  # Hearts are 2 damage each.
+  damage: 1.0
+  affect-players: true
+  affect-mobs: false
+  knockback: 0.35
+  knockback-y: 0.18
+  # Frost on the screen after a hit, in ticks. At most 139, so it never deals freeze damage.
+  freeze-ticks: 60
+  # Ticks between throws. 0 keeps the vanilla speed.
+  cooldown-ticks: 0
+  hit-particles: true
+  hit-sound:
+    enabled: true
+    sound: block.snow.break
+    volume: 0.8
+    pitch: 1.2
+
+# A short burst of snow when a player joins.
+join-effects:
+  enabled: true
+  worlds: ["*"]
+  delay-ticks: 20
+  particles: 40
+  sound:
+    enabled: true
+    sound: block.amethyst_block.chime
+    volume: 1.0
+    pitch: 1.4
+  title:
+    enabled: false
+    title: "<gradient:#bfe9ff:#ffffff>Winter is here</gradient>"
+    subtitle: "<gray>Welcome, <white>{player}"
+    fade-in-ticks: 10
+    stay-ticks: 50
+    fade-out-ticks: 20
+  # Sent only to the player who joined. Leave empty for none.
+  message: ""
+
+messages:
+  prefix: "<gray>[<aqua>Snow</aqua>]</gray> "
+  help-header: "<prefix><white>RexSnow"
+  help:
+    - "<gray>/snow <dark_gray>- <gray>turn your snowfall on or off"
+    - "<gray>/snow density <level> <dark_gray>- <gray>choose how heavy it falls"
+    - "<gray>/snow status <dark_gray>- <gray>see your snowfall setting"
+    - "<gray>/snow region <pos1|pos2|create|delete|list|info|flag> <dark_gray>- <gray>manage snow regions"
+    - "<gray>/snow melt <region|all> <dark_gray>- <gray>remove snow that RexSnow placed"
+    - "<gray>/snow reload <dark_gray>- <gray>reload the config and regions"
+  no-permission: "<prefix><red>You do not have permission for that."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>RexSnow reloaded."
+  snowfall-disabled: "<prefix><gray>Your choice is saved, but snowfall is turned off on this server."
+  toggled-on: "<prefix><white>Snowfall is on. <gray>Use <white>/snow</white> again to turn it off."
+  toggled-off: "<prefix><gray>Snowfall is off. Use <white>/snow</white> to turn it back on."
+  density-usage: "<prefix><gray>Use <white>/snow density <level></white>. Levels: <white>{densities}<gray>."
+  density-unknown: "<prefix><red>Unknown level. <gray>Choose from <white>{densities}<gray>."
+  density-set: "<prefix><gray>Snowfall set to <white>{density}<gray>."
+  status: "<prefix><gray>Snowfall: <white>{state}<gray>. Level: <white>{density}<gray>."
+  state-on: "on"
+  state-off: "off"
+  pos-set: "<prefix><gray>Position {pos} set to <white>{x}, {y}, {z}</white> in <white>{world}<gray>."
+  region-usage: "<prefix><gray>Use <white>/snow region <pos1|pos2|create|delete|list|info|flag> [name]<gray>."
+  flag-usage: "<prefix><gray>Use <white>/snow region flag <name> <snowfall|accumulate> <true|false><gray>."
+  region-invalid-name: "<prefix><red>Region names use letters, numbers, - and _, up to 32 characters."
+  region-exists: "<prefix><red>A region named <white>{region}</white> already exists."
+  region-not-found: "<prefix><red>No region named <white>{region}<red>."
+  region-need-positions: "<prefix><gray>Set both corners first with <white>/snow region pos1</white> and <white>pos2<gray>."
+  region-world-mismatch: "<prefix><red>Both corners must be in the same world."
+  region-created: "<prefix><green>Region <white>{region}</white> created. <gray>Snow builds up there after <white>/snow region flag {region} accumulate true<gray>."
+  region-deleted: "<prefix><gray>Region <white>{region}</white> deleted. Removing <white>{count}</white> snow block(s) it placed."
+  region-flag-set: "<prefix><gray>{flag} is now <white>{value}</white> in <white>{region}<gray>."
+  region-list-header: "<prefix><white>{count} region(s)"
+  region-list-entry: "<gray>- <white>{region}</white> <dark_gray>{world} {min} to {max}</dark_gray> snowfall <white>{snowfall}</white>, accumulate <white>{accumulate}"
+  region-list-empty: "<prefix><gray>There are no regions yet."
+  region-info: "<prefix><white>{region}</white> <gray>in <white>{world}</white> from <white>{min}</white> to <white>{max}</white>. Snowfall <white>{snowfall}</white>, accumulate <white>{accumulate}</white>, <white>{blocks}</white> snow block(s) placed."
+  melt-usage: "<prefix><gray>Use <white>/snow melt <region|all><gray>."
+  melted: "<prefix><gray>Removing <white>{count}</white> snow block(s) that RexSnow placed."

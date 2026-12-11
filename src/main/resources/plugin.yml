@@ -1,0 +1,28 @@
+name: RexSnow
+version: '${project.version}'
+main: me.rexsystems.rexSnow.RexSnow
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Snowfall, snow cover, and snowball fights
+website: https://rexsystems.me
+
+commands:
+  rexsnow:
+    description: Turn your snowfall on or off and manage snow regions
+    aliases: [snow, rsnow]
+    usage: /rexsnow <toggle|density|status|region|melt|reload>
+
+permissions:
+  rexsnow.toggle:
+    description: Turn your own snowfall on or off and see its status
+    default: true
+  rexsnow.density:
+    description: Choose how heavy your own snowfall is
+    default: true
+  rexsnow.admin:
+    description: Manage snow regions and melt snow that RexSnow placed
+    default: op
+  rexsnow.reload:
+    description: Reload RexSnow
+    default: op
