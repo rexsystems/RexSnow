@@ -16,9 +16,12 @@ import me.rexsystems.rexSnow.util.SchedulerUtils;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexSnow extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36006;
 
     private ConfigManager configManager;
     private Messages messages;
@@ -63,6 +66,7 @@ public final class RexSnow extends JavaPlugin {
             });
         }
 
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexSnow enabled. " + regions.all().size() + " region(s), "
                 + accumulation.trackedCount() + " tracked snow block(s).");
     }
