@@ -1,0 +1,10 @@
+{
+  "title": "RexSnow",
+  "slug": "rexsnow",
+  "summary": "Winter for Paper, Purpur and Folia. Players see snow falling around them, snow layers build up and melt in areas you choose, and snowballs hit harder.",
+  "categories": [
+    "decoration",
+    "game-mechanics"
+  ],
+  "min_game_version": "1.21"
+}
