@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexSnow logo" width="128">
+</p>
+
 # RexSnow
 
 Winter for Paper, Purpur, and Folia. Players see snow falling around them, snow layers build up in the areas you choose and melt again, and snowballs hit a little harder.
