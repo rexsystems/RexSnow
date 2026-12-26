@@ -1,0 +1,26 @@
+{
+  "name": "RexSnow",
+  "repo": "rexsystems/RexSnow",
+  "description": "Snowfall, snow cover, and snowball fights",
+  "category": "misc",
+  "keywords": [
+    "snow",
+    "winter",
+    "christmas",
+    "weather"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
